@@ -1,0 +1,16 @@
+# Sample Prometheus configuration for scraping the FastAPI application
+# To use this configuration:
+# 1. Install Prometheus: https://prometheus.io/download/
+# 2. Run: prometheus --config.file=prometheus.yml
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'fastapi-prometheus-app'
+    static_configs:
+      - targets: ['localhost:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+
